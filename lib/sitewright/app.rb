@@ -12,7 +12,9 @@ module ::Sitewright
       return json(404, message: "Not found") if !SiteSetting.sitewright_enabled
       path = env["PATH_INFO"].to_s
       method = env["REQUEST_METHOD"].to_s
-      body = env["rack.input"].read(MAX_BODY + 1).to_s
+      input = env["rack.input"]
+      input.rewind if input.respond_to?(:rewind)
+      body = input ? input.read(MAX_BODY + 1).to_s : ""
       return json(413, message: "Too large") if body.bytesize > MAX_BODY
       nonce =
         Signature.verify!(

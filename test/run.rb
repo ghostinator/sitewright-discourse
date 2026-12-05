@@ -55,6 +55,10 @@ check("noindex rules: only paths, * wildcard, limits") do
   r = S::Noindex.clean(["/a/*", "x", "/ok?lang=*", "/" + "a" * 400, "/*/*/*/*/*/*", "/c\u0001", 5, "/a/*"])
   r == ["/a/*", "/ok?lang=*"] && S::Noindex.clean("nope") == [] && S::Noindex.clean((1..300).map { |i| "/p#{i}" }).size == 200
 end
+check("noindex: the rules Sitewright documents (a leading *) survive clean and then match") do
+  rules = S::Noindex.clean(["*lang=*", "/tag/*", "has space/x", "*"])
+  rules == ["*lang=*", "/tag/*", "*"] && S::Noindex.matches?(rules, "/t/hello/12?lang=fr") && S::Noindex.matches?(rules, "/tag/x")
+end
 check("noindex matching: anchored, query-aware, a path rule ignores the query") do
   rules = ["*lang=*", "/tag/*", "/exact"]
   S::Noindex.matches?(rules, "/t/hello/12?lang=fr") && S::Noindex.matches?(rules, "/tag/x") && S::Noindex.matches?(rules, "/exact?x=1") &&

@@ -15,7 +15,7 @@ module ::Sitewright
 
       def clean(rules)
         list = rules.is_a?(Array) ? rules : []
-        list.select { |r| r.is_a?(String) && r.start_with?("/") && r.length <= MAX_LEN && r.count("*") <= MAX_STARS && r !~ /[[:cntrl:]]/ }.uniq.first(MAX_RULES)
+        list.select { |r| r.is_a?(String) && r.match?(%r{\A[/*]}) && r.length <= MAX_LEN && r.count("*") <= MAX_STARS && r !~ /[[:cntrl:][:space:]]/ }.uniq.first(MAX_RULES)
       end
 
       def regexp(rule)

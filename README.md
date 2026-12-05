@@ -22,7 +22,7 @@ hooks:
     - exec:
         cd: $home/plugins
         cmd:
-          - git clone --branch v1.0.0 --depth 1 https://github.com/ghostinator/sitewright-discourse.git
+          - git clone --branch v1.0.1 --depth 1 https://github.com/ghostinator/sitewright-discourse.git
 ```
 
 Then `cd /var/discourse && ./launcher rebuild app` (use your container's name). The forum is unavailable while it rebuilds.

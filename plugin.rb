@@ -2,7 +2,7 @@
 
 # name: sitewright-discourse
 # about: Lets a Sitewright installation you own ask this forum for its plugin version and the pages that were not found, and tell it which pages search engines should leave out. Sitewright always asks; this plugin never calls out.
-# version: 1.0.0
+# version: 1.0.1
 # authors: Sitewright
 # url: https://github.com/ghostinator/sitewright-discourse
 
@@ -10,7 +10,7 @@ enabled_site_setting :sitewright_enabled
 
 module ::Sitewright
   PLUGIN_NAME = "sitewright"
-  VERSION = "1.0.0"
+  VERSION = "1.0.1"
 end
 
 require_relative "lib/sitewright/signature"
