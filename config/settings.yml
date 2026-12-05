@@ -1,0 +1,14 @@
+plugins:
+  sitewright_enabled:
+    default: false
+    client: false
+  sitewright_secret:
+    default: ""
+    client: false
+    secret: true
+  sitewright_log_404s:
+    default: false
+    client: false
+  sitewright_noindex:
+    default: false
+    client: false

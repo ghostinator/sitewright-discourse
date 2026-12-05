@@ -1,0 +1,6 @@
+en:
+  site_settings:
+    sitewright_enabled: "Let Sitewright (a tool you run yourself) ask this forum questions. Nothing is answered without a correct signature."
+    sitewright_secret: "The secret Sitewright shows when you connect this forum. Paste it here exactly (64 characters, 0-9 and a-f)."
+    sitewright_log_404s: "Count the addresses visitors asked for that were not found (path only: no IP address, no user agent, no query string; the newest 500 are kept for 30 days) so Sitewright can list them."
+    sitewright_noindex: "Send a noindex header on the pages Sitewright lists (the pages stay visible to visitors)."
